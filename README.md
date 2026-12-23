@@ -1,28 +1,36 @@
+<div align="center">
+
 # NetScan
 
+**A small, localhost-only TCP service checker built with Python.**
+
 [![Tests](https://github.com/itzmahadi/netscan/actions/workflows/tests.yml/badge.svg)](https://github.com/itzmahadi/netscan/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
-![Dependencies](https://img.shields.io/badge/dependencies-standard%20library-brightgreen)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Dependencies](https://img.shields.io/badge/dependencies-standard%20library-2E8B57)
+![Status](https://img.shields.io/badge/status-learning%20project-blue)
 
-**NetScan** is a small Python command-line project for checking whether a fixed set of common TCP services are accepting connections on your own computer.
+</div>
 
-> **Scope and safety:** NetScan is intentionally limited to 127.0.0.1 (localhost). It does not accept hostnames, remote IP addresses, IP ranges, or arbitrary port lists. Use it to learn about services running on your own machine.
+---
+
+## Overview
+
+NetScan is a Python command-line project for checking whether a fixed set of common TCP services are accepting connections on your own computer.
+
+> **Scope and safety:** NetScan is intentionally limited to `127.0.0.1` (localhost). It does not accept hostnames, remote IP addresses, IP ranges, or arbitrary port lists. Use it to learn about services running on your own machine.
 
 ## Features
 
-- Checks a predefined list of common local service ports
-- Shows each port's service label and whether a connection was accepted
-- Supports readable terminal output and JSON output
-- Uses only Python's standard library
-- Includes unit tests with mocked socket connections
-- Runs automated tests on Python 3.10–3.13 with GitHub Actions
+- Checks a predefined list of common local service ports.
+- Shows each port's service label and connection result.
+- Supports readable terminal output and JSON output.
+- Uses only Python's standard library.
+- Includes unit tests with mocked socket connections.
+- Runs automated tests on Python 3.10–3.13 with GitHub Actions.
 
-## Requirements
+## Quick start
 
-- Python 3.10 or newer
-- No third-party packages
-
-## Run it
+**Requirements:** Python 3.10 or newer. No third-party packages.
 
 ```bash
 git clone https://github.com/itzmahadi/netscan.git
@@ -50,12 +58,14 @@ python -m unittest discover -s tests -v
 
 The tests mock the connection function, so they do not contact other computers or require any service to be running.
 
-## How to interpret results
+## Understanding the results
 
-- **open** — a TCP connection to that local port was accepted.
-- **closed or unavailable** — no connection was established. The service may be stopped, the port may be closed, or the connection may have timed out.
+| Result | Meaning |
+|---|---|
+| **Open** | A TCP connection to that local port was accepted. |
+| **Closed or unavailable** | No connection was established; the service may be stopped, the port may be closed, or the connection may have timed out. |
 
-An open port does not prove that a service is secure or vulnerable. This tool is a basic learning and troubleshooting aid, not a security audit.
+An open port does not prove that a service is secure or vulnerable. NetScan is a basic learning and troubleshooting aid, not a security audit.
 
 ## Project structure
 
@@ -73,7 +83,7 @@ netscan/
 
 ## Project status
 
-This is an early-stage learning project. See [the roadmap](docs/ROADMAP.md) for planned improvements, [contribution guidelines](CONTRIBUTING.md), and the [security policy](SECURITY.md).
+This is an early-stage learning project. See the [roadmap](docs/ROADMAP.md), [contribution guidelines](CONTRIBUTING.md), and [security policy](SECURITY.md).
 
 ## License
 
